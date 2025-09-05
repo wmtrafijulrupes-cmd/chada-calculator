@@ -18,7 +18,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-yellow-100 via-pink-100 to-indigo-100 px-4">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-yellow-100 via-pink-100 to-indigo-100 px-4 py-8">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -28,12 +28,12 @@ export default function Home() {
         <div className="flex flex-col items-center gap-2 mb-6">
           <div className="flex items-center gap-2">
             <Crown className="w-8 h-8 text-yellow-500 animate-bounce" />
-            <h1 className="text-3xl font-extrabold text-pink-600 font-baloo-da-2 drop-shadow">দেশনেতার চাঁদা ক্যালকুলেটর</h1>
+            <h1 className="text-3xl font-extrabold text-pink-600 font-baloo-da-2 text-center drop-shadow">দেশনেতার চাঁদা ক্যালকুলেটর</h1>
             <PartyPopper className="w-7 h-7 text-indigo-400 animate-spin-slow" />
           </div>
-          <div className="text-xs text-gray-500 font-baloo-da-2 flex items-center gap-1 mt-1">
-            <Laugh className="w-4 h-4 text-pink-400" />
-            <span>রাজনৈতিক সংস্কৃতির জন্য নির্মিত উপহাসমূলক টুল</span>
+          <div className="text-gray-500 font-baloo-da-2 flex items-center gap-1 mt-1">
+            <Laugh className="w-5 h-5 text-pink-400" />
+            <span>নেতা খুশি, জনগণ দুঃখী!</span>
           </div>
         </div>
   <form onSubmit={handleCalculate} className="space-y-4">
@@ -44,6 +44,7 @@ export default function Home() {
               onChange={e => setPlace(e.target.value)}
               className="w-full border-2 border-pink-200 rounded-md px-3 py-2 bg-pink-50 outline-none font-baloo-da-2 text-lg focus:ring-2 focus:ring-pink-300"
             >
+              <option value="" disabled>-- এলাকা নির্বাচন করুন --</option>
               <option value="টেম্পু স্ট্যান্ড">🛺 টেম্পু স্ট্যান্ড</option>
               <option value="বাজার">🛒 বাজার</option>
               <option value="ফুটপাথ">🦶 ফুটপাথ</option>
@@ -64,6 +65,7 @@ export default function Home() {
                 onChange={e => setUnits(Number(e.target.value))}
                 className="bg-transparent outline-none w-full font-baloo-da-2 text-lg"
                 required
+                placeholder="উদাহরণ: ১০"
               />
             </div>
             <div className="text-xs text-gray-400 mt-1 font-baloo-da-2">নেতার হিসাব ভুল হলে, মার খাওয়ার ভয় নেই!</div>
@@ -79,6 +81,7 @@ export default function Home() {
                 onChange={e => setChada(Number(e.target.value))}
                 className="bg-transparent outline-none w-full font-baloo-da-2 text-lg"
                 required
+                placeholder="উদাহরণ: ২০০"
               />
             </div>
             <div className="text-xs text-gray-400 mt-1 font-baloo-da-2">চাঁদা কম দিলে নেতা মন খারাপ করবে!</div>
@@ -86,7 +89,7 @@ export default function Home() {
           <motion.button
             whileTap={{ scale: 0.97 }}
             type="submit"
-            className="w-full bg-gradient-to-r from-pink-500 via-yellow-400 to-red-500 hover:from-red-500 hover:to-pink-500 text-white font-extrabold py-2 rounded-md font-baloo-da-2 transition shadow-lg drop-shadow"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2 rounded-md font-baloo-da-2 transition shadow-lg drop-shadow border-2 border-blue-300"
           >
             <span className="flex items-center justify-center gap-2">
               <Calculator className="w-5 h-5" />
@@ -104,7 +107,6 @@ export default function Home() {
               <Landmark className="w-8 h-8 text-pink-400 animate-bounce" />
               <div className="text-lg font-baloo-da-2 text-gray-700">মোট চাঁদা (৳):</div>
               <div className="text-3xl font-extrabold text-red-600 font-baloo-da-2 drop-shadow">৳ {result}</div>
-              <div className="text-xs text-gray-400 mt-2 font-baloo-da-2">(নেতা খুশি, জনগণ দুঃখী!)</div>
             </div>
             <div className="mt-6">
               <div className="text-base font-bold text-gray-700 font-baloo-da-2 mb-2 flex items-center gap-2 justify-center">
